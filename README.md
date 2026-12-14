@@ -1,6 +1,6 @@
 # Afterglow
 
-**[Play Afterglow in your browser](https://dennisonbertram.github.io/afterglow-apple-ii/)**
+**[Play Afterglow in your browser](https://htmlpreview.github.io/?https://github.com/dennisonbertram/afterglow-apple-ii/blob/main/docs/index.html)** via HTMLPreview
 
 A 64-second graphics and music demo for a 48 KiB NTSC Apple II. The program
 fits in 19,968 bytes, including the artwork, lookup tables and score.
