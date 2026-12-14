@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<title>Afterglow · Apple ][</title>
+<link rel="icon" href="data:,">
+<!--
+Bundled Apple2js and cpu6502
+__LICENSE__
+-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f4efdc;--dim:#aaa89b;--soft:#353531;--accent:#fdac73}
+body{margin:0;background:#111110;color:var(--ink);font:14px/1.4 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+main{min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;padding:18px 0}
+section{width:min(94vw,calc((100svh - 168px)*1.33333),1120px);min-width:min(94vw,420px)}
+header,footer,.actions,.title,.status,button{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{margin-bottom:14px;letter-spacing:.085em;font-size:12px}
+.title{gap:11px;font-weight:700;font-size:15px}
+.logo{display:block;width:26px;height:18px;transform:skew(-17deg);background:linear-gradient(#77c779 0 16.6%,#ffcf69 16.6% 33.3%,#fd9957 33.3% 50%,#f86466 50% 66.6%,#c787d9 66.6% 83.3%,#74baf5 83.3%)}
+.meta,.status{color:var(--dim)}
+figure{margin:0;width:100%;background:black;overflow:hidden;aspect-ratio:4/3;box-shadow:0 0 0 1px #353532,0 7px 24px #0004}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;outline:none}
+canvas:fullscreen{object-fit:contain;aspect-ratio:4/3;background:black}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0 6px}
+button{font:inherit;font-size:13px;gap:6px;cursor:pointer;color:var(--ink);background:none;border:0;padding:8px;justify-content:center;min-height:40px;touch-action:manipulation}
+button:hover{color:var(--accent)}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav button{padding:0;min-height:20px}
+nav button::before{content:"";width:100%;height:3px;background:var(--soft)}
+nav button:hover::before{background:#97968c}
+nav button[aria-current]::before{background:var(--accent)}
+.status{gap:12px;font-size:13px}
+#position{color:var(--accent);font-variant-numeric:tabular-nums}
+#name{color:var(--ink);white-space:nowrap}
+.actions{gap:4px}
+.actions button{border-radius:5px}
+.actions button:hover{background:#ffffff09}
+#sound{border:1px solid #56554d;padding:6px 12px;min-width:110px;margin-right:2px}
+#sound[aria-pressed=true]{color:#bde3be;border-color:#507455}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+[hidden]{display:none!important}
+#error{color:#ffbd90;margin:12px 0}
+@media(max-width:570px){header,.status{font-size:11px}.title{font-size:13px}.status{gap:6px}.meta span{display:none}.actions{gap:0}#sound{min-width:38px;padding:7px}#sound span{display:none}.actions button{min-width:38px}.logo{width:21px;height:15px}}
+@media(max-height:480px) and (orientation:landscape){section{width:min(75vw,calc((100svh - 62px)*1.33333));min-width:0}main{padding:4px}header,nav{display:none}footer{margin-top:7px}.status{gap:6px}.status,.actions button{font-size:11px}#sound{min-width:30px}#sound span{display:none}.actions{gap:0}.actions button{padding:5px}}
+</style>
+<main>
+<section aria-label="Afterglow player">
+<header>
+<div class="title"><i class="logo"></i>AFTERGLOW</div>
+<div class="meta">APPLE ][ <span>· 6502 </span>· 48K</div>
+</header>
+<figure><canvas tabindex="0" width="560" height="384" aria-label="Live Apple II display. Keys 1 to 6 select a scene. Space advances, P pauses, M toggles sound, R restarts, F opens fullscreen."></canvas></figure>
+<nav aria-label="Select scene"></nav>
+<footer>
+<div class="status"><span id="position">01</span><span id="name">The tide</span></div>
+<div class="actions">
+<button id="sound" aria-pressed="false" aria-label="Sound" title="Toggle sound (M)">
+<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" hidden d="M16 8q3 4 0 8m3-11q6 7 0 14"/><path id="cross" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound off</span>
+</button>
+<button id="pause" aria-label="Pause" title="Pause or resume (P)"><svg viewBox="0 0 24 24"><path id="bars" stroke-width="3" d="M8 5v14m8-14v14"/><path id="play" hidden d="m6 4 13 8-13 8z"/></svg></button>
+<button id="next" aria-label="Next scene" title="Next scene (Space)"><svg viewBox="0 0 24 24"><path d="m5 5 11 7-11 7zM19 5v14"/></svg></button>
+<button id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+</footer>
+<p id="error" role="alert" hidden></p>
+<noscript>Please enable JavaScript to run the Apple II emulator.</noscript>
+</section>
+</main>
+<script id="program" type="application/octet-stream">__PROGRAM__</script>
+<script>__PLAYER__</script>
+</html>
